@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>I love you, in 124 languages</title>
+<style>
+  @font-face { font-family: "JB"; src: url("fonts/JetBrainsMono-Regular.ttf"); }
+  @font-face { font-family: "JB"; font-weight: 700; src: url("fonts/JetBrainsMono-Bold.ttf"); }
+  html, body { margin: 0; background: #000; }
+  #page { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000;
+          font-family: "JB", monospace; color: #ebebf0; }
+  #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1200px; display: block; }
+  .hud { position: absolute; font-size: 24px; letter-spacing: 0.2px; }
+  #clock { right: 40px; top: 30px; }
+  #clock::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 6px;
+                   background: #ff6e6e; margin-right: 14px; }
+  #handle { left: 40px; bottom: 820px; }
+  #count { left: 40px; bottom: 786px; color: #aaaab4; }
+  #log { left: 40px; top: 28px; font-size: 24px; line-height: 38px; }
+  #log .plus { color: #ff6e8c; }
+  #log .say { margin-left: 14px; color: #ffc2d1; font-family: "Cardo", "FreeSerif", "Noto Sans CJK JP", serif; font-size: 27px; }
+  #words { position: absolute; left: 0; right: 0; top: 960px; text-align: center; opacity: 0;
+           font-family: "Cardo", "FreeSerif", serif; font-size: 58px; color: #fff4ec;
+           text-shadow: 0 0 24px rgba(255, 90, 130, 0.9), 0 0 4px #000; }
+  #sub { font-family: "JB", monospace; font-size: 24px; color: #ffc2d1; margin-top: 14px; opacity: 0; text-shadow: 0 0 6px #000; }
+  #bar { position: absolute; left: 0; top: 1200px; width: 1080px; height: 46px; background: #12141e;
+         display: flex; align-items: center; justify-content: space-between; padding: 0 44px; box-sizing: border-box; }
+  #bar b { font-weight: 700; }
+  #bar span { color: #969caf; }
+  #bar span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 6px;
+                      background: #ff6e6e; margin-right: 14px; }
+  #panel { position: absolute; left: 0; top: 1246px; width: 1080px; height: 674px; overflow: hidden;
+           -webkit-mask-image: linear-gradient(#0000, #000 40px, #000 520px, #0000); }
+  #code { padding: 300px 0 0 0; font-size: 24px; line-height: 37px; white-space: pre; color: #dee2eb; }
+  #code i { font-style: normal; color: #464c5c; display: inline-block; width: 112px; text-align: right; padding-right: 26px; box-sizing: border-box; }
+  #band { position: absolute; left: 0; right: 0; top: 1246px; height: 37px; margin-top: 318px; background: #1a1d2c; }
+  .k { color: #ff7994; } .c { color: #70788a; } .s { color: #a6da95; } .n { color: #f5be78; }
+  .f { color: #82beff; } .o { color: #96cde1; }
+</style>
+</head>
+<body>
+<div id="page">
+  <canvas id="film" width="1080" height="1200"></canvas>
+  <div id="log" class="hud"></div>
+  <div id="clock" class="hud">t 00.00s</div>
+  <div id="handle" class="hud">@mosugar.dev</div>
+  <div id="count" class="hud">languages 0/124</div>
+  <div id="words">I love you · أحبك · je t'aime<div id="sub">in every language we know</div></div>
+  <div id="band"></div>
+  <div id="bar"><b>bouquet.js</b><span>running · 30 fps</span></div>
+  <div id="panel"><div id="code"></div></div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="./bouquet.js"></script>
+</body>
+</html>
